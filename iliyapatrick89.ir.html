@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سایت شخصی - [iliya paTrick]</title>
+    
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.0.3/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <link href="https://cdn.fontcdn.ir/css/Lalezar" rel="stylesheet" type="text/css">
+    
+    <link rel="icon" type="image/png" href="c:\Users\patrick\Downloads\error-404.png">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* ------------------------------------------- */
+        /* CSS VARIABLES                 */
+        /* ------------------------------------------- */
+        :root {
+            --primary-color: #3f51b5; 
+            --secondary-color: #ff9800; 
+            --background-color: #f0f2f5; 
+            --card-background: #ffffff; 
+            --text-color: #212121; 
+            --text-secondary: #757575;
+            --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --fancy-font: 'Lalezar', cursive, sans-serif; 
+            --default-font: 'Vazirmatn', Tahoma, sans-serif; 
+        }
+
+        body.dark-theme {
+            --primary-color: #7986cb; 
+            --secondary-color: #ffb74d; 
+            --background-color: #121212; 
+            --card-background: #1e1e1e; 
+            --text-color: #e0e0e0; 
+            --text-secondary: #b0b0b0;
+            --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        }
+
+        /* ------------------------------------------- */
+        /* GENERAL STYLES              */
+        /* ------------------------------------------- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+        }
+
+        body {
+            font-family: var(--default-font); 
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.8; 
+            direction: rtl; 
+            text-align: right;
+            padding-top: 80px; 
+        }
+        
+        h1, h2, .brand {
+            font-family: var(--fancy-font);
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 0 var(--secondary-color);
+        }
+
+        /* ------------------------------------------- */
+        /* HEADER / NAV               */
+        /* ------------------------------------------- */
+        .navbar {
+            background-color: var(--card-background);
+            color: var(--text-color);
+            box-shadow: var(--box-shadow);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .nav-links a, .nav-links button {
+            color: var(--text-color);
+            text-decoration: none;
+            margin: 0 15px;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: background-color 0.2s;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .nav-links a:hover, .nav-links button:hover {
+            background-color: var(--background-color);
+        }
+
+        .brand {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        /* ------------------------------------------- */
+        /* BUTTONS                    */
+        /* ------------------------------------------- */
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background-color 0.3s;
+            margin-top: 20px;
+        }
+
+        .btn-primary:hover {
+            background-color: #303f9f;
+        }
+
+        /* ------------------------------------------- */
+        /* MAIN LAYOUT              */
+        /* ------------------------------------------- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        section {
+            padding: 60px 0;
+            border-bottom: 1px solid var(--text-secondary);
+        }
+        
+        h2 {
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.2em;
+        }
+
+        /* ------------------------------------------- */
+        /* HERO / ABOUT ME            */
+        /* ------------------------------------------- */
+        #about {
+            background-color: var(--card-background);
+            padding: 80px 0;
+            text-align: center;
+            box-shadow: var(--box-shadow);
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .profile-pic {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        #about h1 {
+            font-size: 2.5em;
+            color: var(--text-color);
+            margin-bottom: 10px;
+        }
+
+        #about p {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1em;
+            color: var(--text-secondary);
+        }
+
+        /* ------------------------------------------- */
+        /* SKILLS / ICONS            */
+        /* ------------------------------------------- */
+        #skills {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding-bottom: 60px;
+        }
+
+        .skill-card {
+            background-color: var(--card-background);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--box-shadow);
+            text-align: center;
+            width: 300px;
+            max-width: 100%;
+        }
+
+        .icon-3d {
+            font-size: 4em;
+            margin-bottom: 15px;
+            display: inline-block;
+            transition: transform 0.3s;
+            text-shadow: 
+                2px 2px 0px rgba(0, 0, 0, 0.1),
+                4px 4px 0px rgba(0, 0, 0, 0.05),
+                6px 6px 0px rgba(0, 0, 0, 0.02);
+            padding: 10px;
+        }
+        
+        .skill-card:hover .icon-3d {
+            transform: translateY(-5px);
+        }
+
+        .fa-python {
+            color: #3776ab; 
+        }
+        
+        .fa-html5 {
+            color: #e34f26; 
+        }
+
+        /* ------------------------------------------- */
+        /* PORTFOLIO / PROJECTS      */
+        /* ------------------------------------------- */
+        #portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .project-card {
+            background-color: var(--card-background);
+            border-radius: 10px;
+            box-shadow: var(--box-shadow);
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--primary-color);
+        }
+
+        .project-info {
+            padding: 20px;
+        }
+        
+        .project-info h3 {
+            font-family: var(--fancy-font);
+            color: var(--primary-color);
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+        
+        .project-info p {
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+            font-size: 0.95em;
+        }
+
+        .project-links a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            margin-left: 15px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+        
+        .project-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* ------------------------------------------- */
+        /* FORMS (LOGIN / REGISTER)  */
+        /* ------------------------------------------- */
+        .form-container {
+            max-width: 400px;
+            margin: 50px auto;
+            background-color: var(--card-background);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: var(--box-shadow);
+        }
+
+        .form-container h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: right;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--text-secondary);
+            border-radius: 5px;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            font-size: 1em;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+        
+        .error-icon {
+            width: 100px; 
+            height: 100px;
+            margin-bottom: 20px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="brand">سایت شخصی [iliya paTrick]</div>
+        <div class="nav-links">
+            <a href="#home">خانه</a>
+            <a href="#portfolio-section">پروژه‌ها</a> <a href="#skills-section">مهارت‌ها</a>
+            <a href="#login-page">ورود</a>
+            <a href="#register-page">ثبت نام</a>
+            <a href="#error-page">خطا (404)</a>
+            <button id="theme-toggle" title="تغییر تم شب/روز">
+                <i class="fas fa-moon"></i> 
+            </button>
+        </div>
+    </nav>
+    
+    <div class="container">
+    
+        <section id="home">
+            <div id="about">
+                <img src="c:\Users\patrick\Downloads\-2147483648_-213503.jpg" 
+                     alt="عکس پروفایل شما" 
+                     class="profile-pic">
+                <h1>سلام، من ایلیا شفایانی هستم!</h1>
+                <p>
+                    من یک توسعه‌دهنده وب هستم که به ساختن پروژه‌های جذاب و بهینه‌سازی شده علاقه دارم. 
+                    هدف من تبدیل ایده‌های خلاقانه به واقعیت‌های دیجیتال است. 
+                    من مهارت‌های قوی در توسعه فرانت‌اند و همچنین کار با زبان‌های سمت سرور مانند پایتون دارم. 
+                    به دنبال فرصت‌هایی برای یادگیری مداوم و رشد هستم.
+                    خوشحالم از اینکه شما دوستان عزیزم از این سایت بازدید میکنید
+                </p>
+                <p>  <a href="#skills-section" class="btn-primary">مشاهده مهارت‌ها</a></p>
+            </div>
+        </section>
+        
+        <hr>
+
+        <section id="portfolio-section">
+            <h2>💼 پروژه‌های ساخت دست من</h2>
+            <div id="portfolio-grid">
+                
+                <div class="project-card">
+                    <img src="https://via.placeholder.com/400x200/5c6bc0/ffffff?text=Project+1" alt="تصویر پروژه ماشین حساب">
+                    <div class="project-info">
+                        <h3>ماشین حساب تحت وب</h3>
+                        <p>
+                            یک ماشین حساب کامل که با HTML، CSS و JavaScript ساخته شده است. قابلیت انجام چهار عمل اصلی و استفاده از کلید‌های کیبورد را دارد.
+                        </p>
+                        <div class="project-links">
+                            <a href="#" target="_blank"><i class="fas fa-eye"></i> دمو آنلاین</a>
+                            <a href="#" target="_blank"><i class="fas fa-code"></i> مشاهده کد</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <img src="https://via.placeholder.com/400x200/ffb74d/333333?text=Project+2" alt="تصویر پروژه سیستم مدیریت">
+                    <div class="project-info">
+                        <h3>سیستم مدیریت دانش‌آموزان (با پایتون)</h3>
+                        <p>
+                            یک برنامه کوچک سمت سرور (Backend) که با استفاده از پایتون (Flask) طراحی شده و برای ثبت و مدیریت اطلاعات پایه دانش‌آموزان به کار می‌رود.
+                        </p>
+                        <div class="project-links">
+                            <a href="#" target="_blank"><i class="fas fa-eye"></i> دمو آنلاین</a>
+                            <a href="#" target="_blank"><i class="fas fa-code"></i> مشاهده کد</a>
+                        </div>
+                    </div>
+                </div>
+                
+                </div>
+        </section>
+        
+        <hr>
+
+        <section id="skills-section">
+            <h2>🔥 مهارت‌ها و فناوری‌ها</h2>
+            <div id="skills">
+                
+                <div class="skill-card">
+                    <i class="fab fa-python icon-3d"></i>
+                    <h3>پایتون (Python)</h3>
+                    <p>
+                        پایتون یک زبان برنامه‌نویسی قدرتمند، شیءگرا و با سینتکس ساده و خواناست. 
+                        من از آن در پروژه‌های تحلیل داده، یادگیری ماشین و توسعه سمت سرور (Backend) 
+                        با استفاده از فریمورک‌هایی مانند جنگو و فلسک استفاده می‌کنم.
+                    </p>
+                </div>
+
+                <div class="skill-card">
+                    <i class="fab fa-html5 icon-3d"></i>
+                    <h3>HTML5 و CSS3</h3>
+                    <p>
+                        HTML زبان ساختاردهی محتوا در وب است و CSS مسئول زیباسازی و طراحی ظاهری سایت است. 
+                        من با استفاده از CSS Grid و Flexbox، صفحات واکنش‌گرا و جذاب را طراحی می‌کنم. 
+                        با استفاده از همین دو زبان برنامه نویسی تونستم این سایت رو درست کنم.
+                    </p>
+                </div>
+                
+            </div>
+        </section>
+        
+        <hr>
+
+        <section id="login-page">
+            <div class="form-container">
+                <h2>🚪 ورود به حساب کاربری</h2>
+                <form onsubmit="alert('این فرم سمت سرور نیست و فقط برای نمایش است!'); return false;">
+                    <div class="form-group">
+                        <label for="login-email">ایمیل:</label>
+                        <input type="email" id="login-email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">رمز عبور:</label>
+                        <input type="password" id="login-password" name="password" required>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%;">ورود</button>
+                    <p style="text-align: center; margin-top: 15px; font-size: 0.9em; color: var(--text-secondary);">
+                        حساب کاربری ندارید؟ <a href="#register-page" style="color: var(--primary-color);">ثبت نام کنید</a>
+                    </p>
+                </form>
+            </div>
+        </section>
+        
+        <hr>
+
+        <section id="register-page">
+            <div class="form-container">
+                <h2>📝 ایجاد حساب کاربری جدید</h2>
+                <form onsubmit="alert('این فرم سمت سرور نیست و فقط برای نمایش است!'); return false;">
+                    <div class="form-group">
+                        <label for="register-name">نام کامل:</label>
+                        <input type="text" id="register-name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email">ایمیل:</label>
+                        <input type="email" id="register-email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">رمز عبور (حداقل ۶ کاراکتر):</label>
+                        <input type="password" id="register-password" name="password" minlength="6" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-confirm-password">تکرار رمز عبور:</label>
+                        <input type="password" id="register-confirm-password" name="confirm-password" required>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%;">ثبت نام</button>
+                    <p style="text-align: center; margin-top: 15px; font-size: 0.9em; color: var(--text-secondary);">
+                        حساب کاربری دارید؟ <a href="#login-page" style="color: var(--primary-color);">وارد شوید</a>
+                    </p>
+                </form>
+            </div>
+        </section>
+        
+        <hr>
+        
+        <section id="error-page" style="text-align: center; padding: 100px 0; border: none;">
+            <div class="error-container">
+                <img src="c:\Users\patrick\Downloads\download.jpg" 
+                     alt="آیکون خطای 404" 
+                     class="error-icon">
+                
+                <h2>❌ اوپس! صفحه مورد نظر پیدا نشد (404)</h2>
+                <p>
+                    متاسفیم! صفحه‌ای که به دنبال آن بودید در این آدرس موجود نیست.
+                    لطفاً از طریق منوی بالا به بخش‌های دیگر سایت سر بزنید.
+                </p>
+                <a href="#home" class="btn-primary">بازگشت به خانه</a>
+            </div>
+        </section>
+
+    </div> <footer>
+        <p style="text-align: center; padding: 20px; color: var(--text-secondary); background-color: var(--card-background); margin-top: 50px;">
+            طراحی شده با عشق | قابل ثبت با دامنه .ir
+        </p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const body = document.body;
+            const toggleIcon = themeToggleBtn.querySelector('i');
+
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            body.classList.add(savedTheme + '-theme');
+
+            if (savedTheme === 'dark') {
+                toggleIcon.classList.remove('fa-moon');
+                toggleIcon.classList.add('fa-sun');
+            } else {
+                toggleIcon.classList.remove('fa-sun');
+                toggleIcon.classList.add('fa-moon');
+            }
+
+            themeToggleBtn.addEventListener('click', () => {
+                const isDark = body.classList.toggle('dark-theme');
+                
+                if (isDark) {
+                    body.classList.remove('light-theme');
+                    localStorage.setItem('theme', 'dark');
+                    toggleIcon.classList.remove('fa-moon');
+                    toggleIcon.classList.add('fa-sun');
+                } else {
+                    body.classList.add('light-theme');
+                    localStorage.setItem('theme', 'light');
+                    toggleIcon.classList.remove('fa-sun');
+                    toggleIcon.classList.add('fa-moon');
+                }
+            });
+
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
